@@ -1,0 +1,1161 @@
+<!DOCTYPEhtml>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>LVT-8 Price Report — 2026-05-08</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a; background: #f1f5f9;
+    font-size: 14px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px; margin: 0 auto;
+    padding: 36px 40px 56px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  header {
+    border-bottom: 3px solid #0f172a;
+    padding-bottom: 18px; margin-bottom: 24px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  header .meta { color: #64748b; font-size: 13px; }
+  header .actions { display: flex; gap: 8px; }
+  button.btn {
+    background: #0f172a; color: #fff; border: none;
+    padding: 9px 16px; border-radius: 5px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  button.btn:hover { background: #1e293b; }
+  button.btn.alt { background: #fff; color: #0f172a; border: 1px solid #0f172a; }
+  button.btn.alt:hover { background: #f1f5f9; }
+
+  .summary-box {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-left: 4px solid #0f172a;
+    border-radius: 4px; padding: 16px 18px;
+    margin-bottom: 28px; font-size: 13px;
+  }
+  .summary-box h2 {
+    margin: 0 0 8px; font-size: 15px; font-weight: 700;
+  }
+  .summary-box .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed #cbd5e1;
+  }
+  .summary-box .stat .num {
+    font-size: 20px; font-weight: 700; display: block;
+    font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .summary-box .stat .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  h2.section {
+    font-size: 18px; margin: 32px 0 14px;
+    letter-spacing: -0.01em; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1;
+  }
+
+  .product {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .product:last-of-type { border-bottom: none; }
+  .product .title-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; margin-bottom: 10px;
+  }
+  .product h3 {
+    margin: 0; font-size: 17px; letter-spacing: -0.01em;
+  }
+  .product h3 a { color: #0f172a; text-decoration: none; }
+  .product h3 .num { color: #94a3b8; font-weight: 500; margin-right: 6px; }
+  .product .price-tag {
+    background: #0f172a; color: #fff;
+    padding: 5px 12px; border-radius: 4px;
+    font-weight: 700; font-size: 14px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .product .meta { color: #64748b; font-size: 12px; margin-bottom: 10px; }
+  .product .meta strong { color: #0f172a; font-weight: 600; }
+
+  .comp-line {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 4px; padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .comp-line .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 4px 0;
+  }
+  .comp-line .row + .row { border-top: 1px dotted #cbd5e1; }
+  .comp-line .name { font-weight: 600; }
+  .comp-line .name .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .comp-line .price { font-variant-numeric: tabular-nums; color: #0f172a; }
+  .comp-line .price .range { color: #64748b; font-size: 11px; }
+  .comp-line .price.none { color: #94a3b8; font-style: italic; font-size: 12px; }
+  .dot.bf       { background: #dc2626; }
+  .dot.gorilla  { background: #16a34a; }
+  .dot.sigma    { background: #2563eb; }
+  .dot.mavin    { background: #9333ea; }
+
+  .recommendation {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    border-left: 4px solid #0f172a;
+  }
+  .rec-discount   { background: #fef2f2; border-left-color: #dc2626; }
+  .rec-maintain   { background: #f0fdf4; border-left-color: #16a34a; }
+  .rec-hold       { background: #eff6ff; border-left-color: #2563eb; }
+  .recommendation .head { font-weight: 700; margin-bottom: 4px; }
+  .recommendation .badge {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    border-radius: 3px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; margin-right: 8px;
+    vertical-align: middle;
+  }
+  .badge.discount   { background: #dc2626; color: #fff; }
+  .badge.maintain   { background: #16a34a; color: #fff; }
+  .badge.hold       { background: #2563eb; color: #fff; }
+
+  .final {
+    margin-top: 36px;
+    background: #0f172a; color: #fff;
+    border-radius: 6px; padding: 22px 24px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .final h2 { margin: 0 0 10px; font-size: 19px; color: #fff; border: none; padding: 0; }
+  .final p { margin: 8px 0; font-size: 13px; line-height: 1.6; color: #e2e8f0; }
+  .final ul { margin: 8px 0 8px 18px; padding: 0; color: #e2e8f0; font-size: 13px; }
+  .final li { margin-bottom: 4px; }
+  .final .big-offer {
+    display: inline-block;
+    background: #fbbf24; color: #0f172a;
+    padding: 6px 16px; border-radius: 5px;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.02em;
+    margin: 6px 0;
+  }
+  .final strong { color: #fff; }
+
+  footer {
+    margin-top: 28px; font-size: 11px; color: #64748b;
+    border-top: 1px solid #e2e8f0; padding-top: 12px;
+  }
+
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body { background: #fff; }
+    .page { box-shadow: none; padding: 0; max-width: none; }
+    .actions, .no-print { display: none !important; }
+    a { color: #0f172a; text-decoration: none; }
+    .product, .final { page-break-inside: avoid; break-inside: avoid; }
+    h2.section { page-break-after: avoid; break-after: avoid; }
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+</style>
+</head>
+<body class="">
+<div class="page">
+
+<header class="deletable">
+  <div>
+    <h1>LVT-8 Price Positioning Report</h1>
+    <div class="meta">vs BF Egypt · Gorilla Outfit · Sigma Fit · Mavin Wear &nbsp;·&nbsp; 2026-05-08</div>
+  </div>
+  <div class="actions no-print">
+    <button class="btn alt" onclick="toggleEdit()" id="editBtn">✎ Edit</button><button class="btn alt no-print" data-btn="download" title="Save the current edited report as a standalone HTML file">⬇ Download HTML</button><button class="btn alt no-print" data-btn="reset" title="Discard all edits and reload the fresh report">↺ Reset</button>
+    <button class="btn" onclick="window.print()">Save as PDF</button>
+  </div>
+</header>
+
+<div class="summary-box deletable">
+  <h2>Executive summary</h2>
+  <p>This report compares product to the closest equivalent at four direct sportswear competitors — matched on <strong>same gender, same category, and same fabric/material class</strong></p>
+  <div class="stats">
+    <div class="stat">
+      <span class="num">21</span>
+      <span class="lbl">LVT-8 products reviewed</span>
+    </div>
+    <div class="stat">
+      <span class="num" style="color:#dc2626">11</span>
+      <span class="lbl">Priced above market</span>
+    </div>
+    <div class="stat">
+      <span class="num" style="color:#16a34a">10</span>
+      <span class="lbl">In line with market</span>
+    </div>
+    <div class="stat">
+      <span class="num" style="color:#2563eb"><br></span>
+      <br></div>
+  </div>
+</div>
+
+<h2 class="section">Per-product analysis</h2>
+
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">1.</span><a href="https://lvt-8.com/products/essential-stripe-bundle" target="_blank">Essential Stripe Bundle</a></h3>
+    <div class="price-tag">LVT-8: 990 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Set</strong>
+    &nbsp;·&nbsp; Material: <strong>Mixed bundle</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">409–1,338 EGP <span class="range">(avg 984)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,200–1,800 EGP <span class="range">(avg 1,500)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold&nbsp;</span>&nbsp;Priced 20% below market — solid value</div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-20% vs market avg (1,242 EGP)</div>
+    <div style="margin-top:6px">Market avg is 1,242 EGP — you have 20% headroom.</div>
+  </div>
+</div>
+
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">3.</span><a href="https://lvt-8.com/products/daily-grind-combo" target="_blank">Daily Grind Combo</a></h3>
+    <div class="price-tag">LVT-8: 1,099 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Set</strong>
+    &nbsp;·&nbsp; Material: <strong>Mixed bundle</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">409–1,338 EGP <span class="range">(avg 984)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,200–1,800 EGP <span class="range">(avg 1,500)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold&nbsp;</span>&nbsp;Priced 12% below market — solid value</div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-12% vs market avg (1,242 EGP)</div>
+    <div style="margin-top:6px">Market avg is 1,242 EGP — you have 12% headroom.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">4.</span><a href="https://lvt-8.com/products/camo-short" target="_blank">Camo Short</a></h3>
+    <div class="price-tag">LVT-8: 849 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Shorts</strong>
+    &nbsp;·&nbsp; Material: <strong>95% Nylon, 5% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">699–899 EGP <span class="range">(avg 799)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">530–719 EGP <span class="range">(avg 641)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">250–449 EGP <span class="range">(avg 383)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">290–450 EGP <span class="range">(avg 343)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 57% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+57% vs market avg (542 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 679 EGP, within striking distance of the market average (542 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">5.</span><a href="https://lvt-8.com/products/hybrid-t-shirt" target="_blank">Hybrid T-shirt</a></h3>
+    <div class="price-tag">LVT-8: 699 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>83% Nylon, 17% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">649 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">496–557 EGP <span class="range">(avg 531)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">450–547 EGP <span class="range">(avg 491)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">390–500 EGP <span class="range">(avg 447)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 32% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+32% vs market avg (530 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 559 EGP, within striking distance of the market average (530 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">6.</span><a href="https://lvt-8.com/products/crest-t-shirt" target="_blank">Crest T-shirt</a></h3>
+    <div class="price-tag">LVT-8: 499 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>95% Cotton, 5% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–649 EGP <span class="range">(avg 624)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">419–449 EGP <span class="range">(avg 430)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">450–600 EGP <span class="range">(avg 512)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">250 EGP</span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 10% above market avg — a 10% promo brings it in line.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+10% vs market avg (454 EGP)</div>
+    <div style="margin-top:6px">A 10% offer lands you at 449 EGP, about even with the 454 EGP market average.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">7.</span><a href="https://lvt-8.com/products/stripe-pants" target="_blank">Stripe Pants</a></h3>
+    <div class="price-tag">LVT-8: 850 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Joggers/Pants</strong>
+    &nbsp;·&nbsp; Material: <strong>woven microfiber 98% polyester 2% spandex</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">799–999 EGP <span class="range">(avg 866)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">699–719 EGP <span class="range">(avg 712)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,000 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">600–900 EGP <span class="range">(avg 700)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-maintain deletable">
+    <div class="head">
+      <span class="badge maintain">maintain</span>
+      Priced in line with market (+4% vs avg) — no discount needed.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+4% vs market avg (820 EGP)</div>
+    <div style="margin-top:6px">&nbsp;already at market price —&nbsp;</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">8.</span><a href="https://lvt-8.com/products/stonewash-hoodie-beige" target="_blank">Stonewash Hoodie - Beige</a></h3>
+    <div class="price-tag">LVT-8: 700 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Hoodie</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton (Stonewashed)</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">1,079–1,187 EGP <span class="range">(avg 1,151)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,199–1,500 EGP <span class="range">(avg 1,400)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">690–1,020 EGP <span class="range">(avg 837)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold</span>
+      Priced 38% below market — hold</div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-38% vs market avg (1,129 EGP)</div>
+    <div style="margin-top:6px">Market avg is 1,129 EGP. A move to 1,016 EGP keeps you the value option and adds margin.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">9.</span><a href="https://lvt-8.com/products/stonewash-hoodie-black" target="_blank">Stonewash Hoodie - Black</a></h3>
+    <div class="price-tag">LVT-8: 700 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Hoodie</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton (Stonewashed)</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">1,079–1,187 EGP <span class="range">(avg 1,151)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,199–1,500 EGP <span class="range">(avg 1,400)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">690–1,020 EGP <span class="range">(avg 837)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold</span>
+      Priced 38% below market — hold the price.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-38% vs market avg (1,129 EGP)</div>
+    <div style="margin-top:6px">You're leaving margin on the table. Market avg is 1,129 EGP. A move to 1,016 EGP keeps you the value option and adds margin.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">10.</span><a href="https://lvt-8.com/products/heavy-duty-t-shirt-1" target="_blank">Heavy Duty T-shirt -</a></h3>
+    <div class="price-tag">LVT-8: 799 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–649 EGP <span class="range">(avg 624)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">419–449 EGP <span class="range">(avg 430)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">487–600 EGP <span class="range">(avg 544)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">290–690 EGP <span class="range">(avg 557)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 48% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+48% vs market avg (539 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 639 EGP, within striking distance of the market average (539 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">11.</span><a href="https://lvt-8.com/products/element-quarter-zipper-1" target="_blank">Element Quarter Zipper -</a></h3>
+    <div class="price-tag">LVT-8: 649 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Quarter Zip</strong>
+    &nbsp;·&nbsp; Material: <strong>83% Nylon, 17% Spandex</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">719–790 EGP <span class="range">(avg 743)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">600–1,200 EGP <span class="range">(avg 1,000)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold</span>
+      Priced 26% below market — hold the price.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-26% vs market avg (872 EGP)</div>
+    <div style="margin-top:6px">You're leaving margin on the table. Market avg is 872 EGP. A move to 784 EGP keeps you the value option and adds margin.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">12.</span><a href="https://lvt-8.com/products/fit-elite-short" target="_blank">Fit Elite Short</a></h3>
+    <div class="price-tag">LVT-8: 849 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Shorts</strong>
+    &nbsp;·&nbsp; Material: <strong>95% Nylon, 5% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">699–899 EGP <span class="range">(avg 799)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">530–719 EGP <span class="range">(avg 641)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">250–621 EGP <span class="range">(avg 458)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">290–450 EGP <span class="range">(avg 343)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 52% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+52% vs market avg (560 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 679 EGP, within striking distance of the market average (560 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">13.</span><a href="https://lvt-8.com/products/stonewash-sweatpants" target="_blank">Stonewash Sweatpants</a></h3>
+    <div class="price-tag">LVT-8: 650 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Joggers/Pants</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton (Stonewashed)</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">799–999 EGP <span class="range">(avg 866)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">699–719 EGP <span class="range">(avg 712)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">1,000 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">790–900 EGP <span class="range">(avg 827)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold</span>
+      Priced 24% below market — solid value, can hold or hold price.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-24% vs market avg (851 EGP)</div>
+    <div style="margin-top:6px">Market avg is 851 EGP — you have 24% headroom. Consider a slow price test up to 808 EGP to check elasticity.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">14.</span><a href="https://lvt-8.com/products/element-quarter-zipper" target="_blank">Element Quarter Zipper</a></h3>
+    <div class="price-tag">LVT-8: 649 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Quarter Zip</strong>
+    &nbsp;·&nbsp; Material: <strong>83% Nylon, 17% Spandex</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">719–790 EGP <span class="range">(avg 743)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">600–1,200 EGP <span class="range">(avg 1,000)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price none">no comparable item in stock</span>
+    </div>  </div>
+  <div class="recommendation rec-hold deletable">
+    <div class="head">
+      <span class="badge hold">hold</span>
+      Priced 26% below market — hold the price.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-26% vs market avg (872 EGP)</div>
+    <div style="margin-top:6px">You're leaving margin on the table. Market avg is 872 EGP. A move to 784 EGP keeps you the value option and adds margin.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">15.</span><a href="https://lvt-8.com/products/hybrid-short" target="_blank">Hybrid Short</a></h3>
+    <div class="price-tag">LVT-8: 499 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Shorts</strong>
+    &nbsp;·&nbsp; Material: <strong>Performance (nylon blend)</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">699–899 EGP <span class="range">(avg 799)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">530–719 EGP <span class="range">(avg 641)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">250–449 EGP <span class="range">(avg 383)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">290–450 EGP <span class="range">(avg 343)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-maintain deletable">
+    <div class="head">
+      <span class="badge maintain">maintain</span>
+      Priced in line with market (-8% vs avg) — no discount needed.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-8% vs market avg (542 EGP)</div>
+    <div style="margin-top:6px">You're already at market price — running a promo here just leaves money on the table. If volume is slow, prefer a bundle (free shipping / buy-2) over price cuts.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">16.</span><a href="https://lvt-8.com/products/crest-tank" target="_blank">Crest Tank</a></h3>
+    <div class="price-tag">LVT-8: 549 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Tank</strong>
+    &nbsp;·&nbsp; Material: <strong>95% Cotton, 5% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–799 EGP <span class="range">(avg 732)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">283–373 EGP <span class="range">(avg 334)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">470 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">250 EGP</span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 23% above market avg — a 10% promo brings it in line.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+23% vs market avg (446 EGP)</div>
+    <div style="margin-top:6px">A 10% offer lands you at 494 EGP, about even with the 446 EGP market average. Use this as a flash promo, not a permanent cut.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">17.</span><a href="https://lvt-8.com/products/heavy-duty-t-shirt" target="_blank">Heavy Duty T-shirt</a></h3>
+    <div class="price-tag">LVT-8: 799 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–649 EGP <span class="range">(avg 624)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">419–449 EGP <span class="range">(avg 430)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">487–600 EGP <span class="range">(avg 544)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">290–690 EGP <span class="range">(avg 557)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 48% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+48% vs market avg (539 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 639 EGP, within striking distance of the market average (539 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">18.</span><a href="https://lvt-8.com/products/trophy-graphic-short" target="_blank">Trophy Graphic Short</a></h3>
+    <div class="price-tag">LVT-8: 700 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Shorts</strong>
+    &nbsp;·&nbsp; Material: <strong>100% Cotton</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">699–899 EGP <span class="range">(avg 799)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">530–719 EGP <span class="range">(avg 641)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">250–449 EGP <span class="range">(avg 383)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">400–500 EGP <span class="range">(avg 467)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 22% above market avg — a 10% promo brings it in line.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+22% vs market avg (572 EGP)</div>
+    <div style="margin-top:6px">A 10% offer lands you at 630 EGP, about even with the 572 EGP market average. Use this as a flash promo, not a permanent cut.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">19.</span><a href="https://lvt-8.com/products/speed-tshirt" target="_blank">Speed Tshirt</a></h3>
+    <div class="price-tag">LVT-8: 499 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>Performance (poly/nylon)</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">649 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">496–557 EGP <span class="range">(avg 531)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">550 EGP</span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">390–500 EGP <span class="range">(avg 447)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-maintain deletable">
+    <div class="head">
+      <span class="badge maintain">maintain</span>
+      Priced in line with market (-8% vs avg) — no discount needed.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">-8% vs market avg (544 EGP)</div>
+    <div style="margin-top:6px">You're already at market price — running a promo here just leaves money on the table. If volume is slow, prefer a bundle (free shipping / buy-2) over price cuts.</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">20.</span><a href="https://lvt-8.com/products/prime-jacuard-t-shirt" target="_blank">Prime Jacquard T-shirt</a></h3>
+    <div class="price-tag">LVT-8: 699 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>T-shirt</strong>
+    &nbsp;·&nbsp; Material: <strong>Jacquard knit</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–649 EGP <span class="range">(avg 624)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">419–449 EGP <span class="range">(avg 430)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">487–600 EGP <span class="range">(avg 544)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">250–290 EGP <span class="range">(avg 277)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 49% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+49% vs market avg (469 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 559 EGP, within striking distance of the market average (469 EGP).</div>
+  </div>
+</div>
+<div class="product deletable">
+  <div class="title-row">
+    <h3><span class="num">21.</span><a href="https://lvt-8.com/products/speed-tank" target="_blank">Speed Tank</a></h3>
+    <div class="price-tag">LVT-8: 599 EGP</div>
+  </div>
+  <div class="meta">
+    Category: <strong>Tank</strong>
+    &nbsp;·&nbsp; Material: <strong>83% Nylon, 17% Lycra</strong>
+    &nbsp;·&nbsp; Gender: <strong>men</strong>
+  </div>
+  <div class="comp-line deletable">
+    <div class="row">
+      <span class="name"><span class="dot bf"></span>BF Egypt</span>
+      <span class="price">599–799 EGP <span class="range">(avg 666)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot gorilla"></span>Gorilla Outfit</span>
+      <span class="price">283–373 EGP <span class="range">(avg 334)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot sigma"></span>Sigma Fit</span>
+      <span class="price">360–405 EGP <span class="range">(avg 375)</span></span>
+    </div>
+    <div class="row">
+      <span class="name"><span class="dot mavin"></span>Mavin Wear</span>
+      <span class="price">250–490 EGP <span class="range">(avg 330)</span></span>
+    </div>  </div>
+  <div class="recommendation rec-discount deletable">
+    <div class="head">
+      <span class="badge discount">discount</span>
+      Priced 41% above market avg — recommend a 20% offer to close the gap.
+    </div>
+    <div style="color:#475569;font-size:12px;margin-top:4px">+41% vs market avg (426 EGP)</div>
+    <div style="margin-top:6px">After the 20% promo the price lands near 479 EGP, within striking distance of the market average (426 EGP).</div>
+  </div>
+</div>
+<div class="final deletable">
+  <h2>Final recommendation</h2>
+  <p>Across the catalog, LVT-8 averages <strong>+10%</strong> vs the market average — meaning the brand is <strong>slightly above market average</strong>. Of 21 products: 11 are above market, 3 are aligned, and 7 are below.</p>
+
+  <p style="margin-top:14px">Run a targeted <span class="big-offer">15% OFF</span> on the overpriced products listed above (not the whole site). Pair with a free-shipping threshold to lift average order value.</p>
+
+  <p><strong>Products to prioritize for promo:</strong></p><ul><li>Stonewash 2 Hoodies</li><li>Camo Short</li><li>Hybrid T-shirt</li><li>Crest T-shirt</li><li>Heavy Duty T-shirt -</li><li>Fit Elite Short</li><li>Crest Tank</li><li>Heavy Duty T-shirt</li><li>Trophy Graphic Short</li><li>Prime Jacquard T-shirt</li></ul> <em>(+1 more)</em>
+  <p><strong>Tactical playbook:</strong></p>
+  <ul>
+    <li><strong>Promo cadence:</strong> rather than a permanent discount, schedule a 3–4 day flash sale every 4–6 weeks on the over-priced items. Protects perceived value.</li>
+    <li><strong>Bundle play:</strong> create "Hoodie + Sweatpant" or "Tee + Short" bundles at –15% — Mavin and Sigma both run heavy bundle promos and this is the single fastest AOV lever.</li>
+    <li><br></li>
+  </ul>
+</div>
+
+
+
+<script>
+(function() {
+  const KEY = 'lvt8_report_edits_v1';
+  const editable = ['h1','h2','h3','p','li','.head','.detail','.summary-box','.recommendation','.final','.meta','footer'];
+  function setEditable(on) {
+    editable.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+      if (on) el.setAttribute('contenteditable','true');
+      else el.removeAttribute('contenteditable');
+    }));
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, document.querySelector('.page').innerHTML); } catch(e) {}
+  }
+  try {
+    const s = localStorage.getItem(KEY);
+    if (s) document.querySelector('.page').innerHTML = s;
+  } catch(e) {}
+  let t = null;
+  document.addEventListener('input', () => { clearTimeout(t); t = setTimeout(persist, 400); });
+  window.toggleEdit = function() {
+    const on = !document.body.classList.contains('edit');
+    document.body.classList.toggle('edit', on);
+    setEditable(on);
+    document.getElementById('editBtn').textContent = on ? '✓ Done' : '✎ Edit';
+    if (!on) persist();
+  };
+})();
+</script>
+<style>
+  body.edit [contenteditable="true"] { outline: 1px dashed #f59e0b; background: #fffbeb; }
+  body.edit [contenteditable="true"]:focus { outline: 2px solid #d97706; background: #fef3c7; }
+</style>
+
+</div>
+
+<style>
+  body.edit [contenteditable="true"] { outline: 1px dashed #f59e0b; background: #fffbeb; cursor: text; border-radius: 3px; }
+  body.edit [contenteditable="true"]:focus { outline: 2px solid #d97706; background: #fef3c7; }
+  .section-del-btn {
+    position: absolute; top: 6px; right: 6px;
+    background: #fff; color: #b91c1c;
+    border: 1px solid #fecaca; cursor: pointer;
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 13px; line-height: 1; padding: 0;
+    display: none; align-items: center; justify-content: center;
+    z-index: 5;
+  }
+  .section-del-btn:hover { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  body.edit .deletable { position: relative; }
+  body.edit .deletable:hover > .section-del-btn { display: inline-flex; }
+  @media print {
+    .section-del-btn { display: none !important; }
+  }
+</style>
+
+<script>
+/* ──────────────────────────────────────────────────────────────────
+   Persistence + migrations
+   • Restores .page from localStorage if present (preserves user edits)
+   • Migrates older saves: rename 'raise'/'hold_or_raise' → 'hold'
+   • Adds "Delete section" buttons on top-level blocks (works even on
+     restored old HTML, so previously made edits are preserved)
+   ────────────────────────────────────────────────────────────────── */
+(function() {
+  const KEY = 'lvt8_report_edits_v1';
+
+  // Step 1: restore previous edits
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) document.querySelector('.page').innerHTML = saved;
+  } catch (e) {}
+
+  // Step 2: migrations on whatever HTML is now in .page
+  function migrateRaiseToHold() {
+    // Class names: rec-raise, rec-hold_or_raise → rec-hold
+    document.querySelectorAll('.rec-raise, .rec-hold_or_raise').forEach(el => {
+      el.classList.remove('rec-raise', 'rec-hold_or_raise');
+      el.classList.add('rec-hold');
+    });
+    // Badges: badge.raise, badge.hold_or_raise → badge.hold
+    document.querySelectorAll('.badge.raise, .badge.hold_or_raise').forEach(el => {
+      el.classList.remove('raise', 'hold_or_raise');
+      el.classList.add('hold');
+      // Replace visible text if it still says raise / hold or raise
+      const txt = (el.textContent || '').trim().toLowerCase();
+      if (txt === 'raise' || txt === 'hold or raise' || txt === 'hold_or_raise') {
+        el.textContent = 'hold';
+      }
+    });
+    // Replace lingering "raise" wording in headlines/details (only if it still appears)
+    document.querySelectorAll('.recommendation .head, .recommendation div').forEach(el => {
+      if (!el.children.length || el.querySelector('.badge')) {
+        const orig = el.innerHTML;
+        let next = orig
+          .replace(/consider raising price/gi, 'hold the price')
+          .replace(/consider raising/gi, 'hold')
+          .replace(/test a small increase/gi, 'hold price')
+          .replace(/can hold or test a small increase/gi, 'hold current price')
+          .replace(/raising price/gi, 'holding price');
+        if (next !== orig) el.innerHTML = next;
+      }
+    });
+  }
+  migrateRaiseToHold();
+
+  // Step 2b: ensure header has Download HTML + Reset buttons (older saved HTML may lack them)
+  function ensureHeaderButtons() {
+    const actions = document.querySelector('header .actions');
+    if (!actions) return;
+    if (!actions.querySelector('[data-btn="download"]')) {
+      const editBtn = actions.querySelector('#editBtn') || actions.firstElementChild;
+      const dl = document.createElement('button');
+      dl.className = 'btn alt no-print';
+      dl.dataset.btn = 'download';
+      dl.title = 'Save the current edited report as a standalone HTML file';
+      dl.textContent = '⬇ Download HTML';
+      dl.addEventListener('click', () => window.downloadHTML());
+      editBtn.insertAdjacentElement('afterend', dl);
+    }
+    if (!actions.querySelector('[data-btn="reset"]')) {
+      const dlBtn = actions.querySelector('[data-btn="download"]');
+      const rs = document.createElement('button');
+      rs.className = 'btn alt no-print';
+      rs.dataset.btn = 'reset';
+      rs.title = 'Discard all edits and reload the fresh report';
+      rs.textContent = '↺ Reset';
+      rs.addEventListener('click', () => window.resetEdits());
+      dlBtn.insertAdjacentElement('afterend', rs);
+    }
+  }
+  ensureHeaderButtons();
+
+  // Step 3: inject "Delete section" buttons
+  const SECTION_SELECTORS = [
+    'header',
+    '.summary-box',
+    '.product',
+    '.final',
+    'footer',
+    '.recommendation',  // delete just the rec block inside a product if needed
+    '.comp-line',       // delete the competitor list block
+  ];
+  function injectDeleteButtons() {
+    SECTION_SELECTORS.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (el.querySelector(':scope > .section-del-btn')) return;
+        el.classList.add('deletable');
+        const btn = document.createElement('button');
+        btn.className = 'section-del-btn no-print';
+        btn.title = 'Delete this section';
+        btn.textContent = '×';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (confirm('Delete this section? You can undo by clicking "Reset all edits" in edit mode.')) {
+            el.remove();
+            persist();
+          }
+        });
+        el.appendChild(btn);
+      });
+    });
+  }
+  injectDeleteButtons();
+  // Persist the migrations + injected buttons immediately so reload keeps them
+  // (delete buttons are reinjected on every load anyway, but the rename should stick)
+
+  // Step 4: edit mode + persistence
+  const editable = ['h1','h2','h3','p','li','.head','.recommendation','.final','.meta','footer','.title-row','.product','.summary-box .stats .num','.summary-box .stats .lbl','.comp-line','.price-tag'];
+  function setEditable(on) {
+    editable.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+      if (on) el.setAttribute('contenteditable','true');
+      else el.removeAttribute('contenteditable');
+    }));
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, document.querySelector('.page').innerHTML); } catch (e) {}
+  }
+  // Strip injected delete buttons before saving so they don't accumulate in localStorage
+  function persistClean() {
+    const clone = document.querySelector('.page').cloneNode(true);
+    clone.querySelectorAll('.section-del-btn').forEach(b => b.remove());
+    clone.querySelectorAll('.deletable').forEach(el => el.classList.remove('deletable'));
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    try { localStorage.setItem(KEY, clone.innerHTML); } catch (e) {}
+  }
+  // After setup, save the migrated state once
+  persistClean();
+
+  let t = null;
+  document.addEventListener('input', () => { clearTimeout(t); t = setTimeout(persistClean, 400); });
+
+  window.toggleEdit = function() {
+    const on = !document.body.classList.contains('edit');
+    document.body.classList.toggle('edit', on);
+    setEditable(on);
+    document.getElementById('editBtn').textContent = on ? '✓ Done' : '✎ Edit';
+    if (!on) persistClean();
+  };
+
+  window.resetEdits = function() {
+    if (!confirm('Discard all your edits and load the fresh report?')) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  };
+
+  window.downloadHTML = function() {
+    // Snapshot current document, strip edit-mode chrome and inline editing attrs
+    const root = document.documentElement.cloneNode(true);
+    root.querySelector('body').classList.remove('edit');
+    root.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    root.querySelectorAll('.section-del-btn').forEach(b => b.remove());
+    root.querySelectorAll('.deletable').forEach(el => el.classList.remove('deletable'));
+    const html = '<!DOCTYPE html>\n' + root.outerHTML;
+    const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';   // ready-to-publish name for GitHub Pages
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  };
+})();
+</script>
+
+
+</body></html>
